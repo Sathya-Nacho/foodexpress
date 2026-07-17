@@ -1,0 +1,447 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background-image: url('../images/food-doodle-pattern.svg'), linear-gradient(-45deg, #fff5e6, #ffe0cc, #ffd1b3, #ffe8d6);
+    background-size: 500px 500px, 400% 400%;
+    background-repeat: repeat, no-repeat;
+    background-attachment: fixed, scroll;
+    animation: gradientShift 15s ease infinite;
+    color:#333;
+    min-height:100vh;
+}
+
+@keyframes gradientShift {
+    0%{ background-position:0% 50%; }
+    50%{ background-position:100% 50%; }
+    100%{ background-position:0% 50%; }
+}
+
+/* Navbar */
+header{
+    position:sticky;
+    top:0;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:rgba(255,255,255,0.95);
+    backdrop-filter:blur(10px);
+    padding:18px 60px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.08);
+    z-index:1000;
+}
+
+
+.logo{
+    font-size:30px;
+    font-weight:700;
+    color:#ff5722;
+}
+nav{
+    display:flex;
+    align-items:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+nav a{
+    color:#333;
+    text-decoration:none;
+    margin-left:25px;
+    font-weight:600;
+    transition:0.3s;
+}
+
+nav a:hover{
+    color:#ff5722;
+}
+
+.login-btn{
+    background:#ff5722;
+    color:white;
+    padding:10px 18px;
+    border-radius:25px;
+    transition:0.3s;
+}
+
+.login-btn:hover{
+    background:#e64a19;
+}
+
+/* Hero */
+@media (max-width: 768px){
+    .hero{
+        min-height:380px;
+        padding:60px 15px;
+    }
+
+    .hero-overlay{
+        padding:25px;
+    }
+
+    .food-container{
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+.hero{
+    position:relative;
+    overflow:hidden;
+    min-height:480px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:100px 20px;
+    text-align:center;
+    color:white;
+}
+
+.hero-bg{
+    position:absolute;
+    top:0; left:0; right:0; bottom:0;
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    transition:opacity 1.5s ease-in-out;
+    z-index:0;
+}
+
+#bg1{ opacity:1; }
+#bg2{ opacity:0; }
+
+.hero-overlay{
+    position:relative;
+    z-index:2;
+    background:rgba(0,0,0,0.5);
+    padding:40px;
+    border-radius:10px;
+}
+
+
+.hero h1{
+    font-size:60px;
+    font-weight:700;
+    margin-bottom:15px;
+}
+
+.hero p{
+    font-size:22px;
+    margin:0 auto 30px auto;   /* margin auto center pannum */
+    max-width:700px;
+    text-align:center;
+}
+
+.search-box{
+    display:inline-flex;
+    background:white;
+    border-radius:50px;
+    overflow:hidden;
+    box-shadow:0 10px 25px rgba(0,0,0,.2);
+    margin: 0;
+    width: fit-content;
+}
+
+.search-box input{
+    width:380px;
+    padding:15px 20px;
+    border:none;
+    outline:none;
+    font-size:16px;
+}
+
+.search-box button{
+    padding:15px 30px;
+    background:#ff5722;
+    color:white;
+    border:none;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.search-box button:hover{
+    background:#e64a19;
+}
+
+/* Foods */
+.foods{
+    padding:60px;
+}
+
+.foods h2{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.food-container{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:25px;
+}
+
+.food-card{
+    background:white;
+    border-radius:18px;
+    overflow:hidden;
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+    transition:.4s ease;
+    text-align:center;
+    position:relative;
+}
+
+.food-card:hover{
+    transform:translateY(-12px);
+    box-shadow:0 20px 40px rgba(255,87,34,.25);
+}
+
+.food-card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+    transition:.5s ease;
+}
+
+.food-card:hover img{
+    transform:scale(1.1);
+}
+
+.food-card h3{
+    margin:15px 0 5px;
+    font-size:19px;
+    color:#222;
+}
+
+.food-card p{
+    color:#ff5722;
+    font-size:22px;
+    font-weight:700;
+}
+
+.food-card button{
+    margin:18px;
+    padding:12px 28px;
+    background:linear-gradient(135deg,#ff5722,#ff8a50);
+    color:white;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    font-weight:600;
+    letter-spacing:.5px;
+    box-shadow:0 5px 15px rgba(255,87,34,.4);
+    transition:.3s;
+}
+
+.food-card button:hover{
+    transform:scale(1.05);
+    box-shadow:0 8px 20px rgba(255,87,34,.5);
+}
+
+footer{
+    background:linear-gradient(135deg,#1a1a1a,#2b2b2b);
+    color:#ddd;
+    text-align:center;
+    padding:30px 20px;
+    font-size:15px;
+    letter-spacing:.5px;
+}
+.cart-btn{
+    position:relative;
+    background:#fff3e0;
+    color:#ff5722 !important;
+    padding:10px 18px;
+    border-radius:25px;
+    font-weight:600;
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    transition:.3s;
+}
+
+.cart-btn:hover{
+    background:#ffe0cc;
+}
+
+.cart-count{
+    background:#ff5722;
+    color:white;
+    font-size:12px;
+    font-weight:700;
+    min-width:20px;
+    height:20px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:0 4px;
+}
+.user-profile{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    margin-left:15px;
+}
+
+.profile-avatar{
+    width:36px;
+    height:36px;
+    border-radius:50%;
+    background:linear-gradient(135deg,#ff5722,#ff8a50);
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:700;
+    font-size:15px;
+    box-shadow:0 4px 10px rgba(255,87,34,.35);
+    flex-shrink:0;
+}
+
+.welcome-text{
+    font-size:14px;
+    font-weight:600;
+    color:#333;
+    white-space:nowrap;
+}
+/* ============================
+   MOBILE HAMBURGER MENU
+============================ */
+
+.menu-toggle{
+    display:none;
+    flex-direction:column;
+    gap:5px;
+    background:none;
+    border:none;
+    cursor:pointer;
+    padding:8px;
+}
+
+.menu-toggle span{
+    width:26px;
+    height:3px;
+    background:#ff5722;
+    border-radius:3px;
+    transition:.3s;
+}
+
+@media (max-width: 900px){
+
+    header{
+        padding:15px 20px;
+        flex-wrap:wrap;
+    }
+
+    .menu-toggle{
+        display:flex;
+    }
+
+    nav{
+        display:none;
+        width:100%;
+        flex-direction:column;
+        align-items:flex-start;
+        gap:15px;
+        padding:20px 0 10px;
+    }
+
+    nav.active{
+        display:flex;
+    }
+
+    .cart-btn, .login-btn{
+        margin-left:0 !important;
+    }
+
+    .profile-avatar{
+        margin-left:0 !important;
+    }
+}
+
+@media (max-width: 480px){
+
+    .logo{
+        font-size:24px;
+    }
+
+    .hero h1{
+        font-size:32px;
+    }
+
+    .hero p{
+        font-size:16px;
+    }
+
+    .search-box input{
+        width:100%;
+    }
+
+    .food-container{
+        grid-template-columns:1fr 1fr !important;
+        gap:15px;
+    }
+
+}
+
+@media (max-width: 360px){
+    .food-container{
+        grid-template-columns:1fr !important;
+    }
+}
+.whatsapp-float{
+    position:fixed;
+    bottom:25px;
+    right:25px;
+    width:70px;
+    height:70px;
+    background:#25D366;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    box-shadow:0 8px 20px rgba(37,211,102,.4);
+    z-index:999;
+    text-decoration:none;
+    transition:.3s;
+    animation:pulse 2s infinite;
+}
+
+.whatsapp-float:hover{
+    transform:scale(1.1);
+    box-shadow:0 12px 25px rgba(37,211,102,.5);
+}
+
+.whatsapp-float i{
+    color:white;
+    font-size:40px;
+}
+
+.whatsapp-float:hover{
+    transform:scale(1.1);
+    box-shadow:0 12px 25px rgba(37,211,102,.5);
+}
+
+.whatsapp-float i{
+    color:white;
+    font-size:32px;
+}
+
+@keyframes pulse{
+    0%{ box-shadow:0 8px 20px rgba(37,211,102,.4), 0 0 0 0 rgba(37,211,102,.5); }
+    70%{ box-shadow:0 8px 20px rgba(37,211,102,.4), 0 0 0 15px rgba(37,211,102,0); }
+    100%{ box-shadow:0 8px 20px rgba(37,211,102,.4), 0 0 0 0 rgba(37,211,102,0); }
+}
+
+@media (max-width: 480px){
+    .whatsapp-float{
+        width:50px;
+        height:50px;
+        bottom:15px;
+        right:15px;
+    }
+    .whatsapp-float i{
+        font-size:26px;
+    }
+}
